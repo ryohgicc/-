@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>离职祝福生成器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1 class="title">离职祝福生成器</h1>
+        <p class="subtitle">输入对象与岗位，一键生成体面、真诚、好复制的祝福。</p>
+      </header>
+
+      <section class="card">
+        <form id="form" class="form">
+          <label class="field">
+            <span class="label">祝福对象</span>
+            <input
+              id="target"
+              name="target"
+              type="text"
+              placeholder="例如：小王 / 王同学 / 张老师"
+              autocomplete="off"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span class="label">岗位</span>
+            <input
+              id="role"
+              name="role"
+              type="text"
+              placeholder="例如：前端工程师 / 产品经理 / 班主任"
+              autocomplete="off"
+              required
+            />
+          </label>
+
+          <div class="grid2">
+            <label class="field">
+              <span class="label">风格</span>
+              <select id="style" name="style" required>
+                <option value="温暖叙事" selected>温暖叙事</option>
+                <option value="幽默轻松">幽默轻松</option>
+                <option value="简洁克制">简洁克制</option>
+                <option value="正式致敬">正式致敬</option>
+                <option value="诗意文学">诗意文学</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="label">思考程度</span>
+              <select id="reasoningEffort" name="reasoningEffort">
+                <option value="minimal" selected>Minimal (不思考)</option>
+                <option value="low">Low (浅思考)</option>
+                <option value="medium">Medium (中等思考)</option>
+                <option value="high">High (深度思考)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="label">补充资料（可选）</span>
+            <textarea
+              id="extra"
+              name="extra"
+              rows="4"
+              placeholder="例如：一起做过某项目、TA的特点、想特别感谢的事"
+            ></textarea>
+          </label>
+
+          <div class="actions">
+            <button id="generateBtn" type="submit">生成祝福</button>
+            <button id="clearBtn" type="button" class="secondary">清空</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="resultHeader">
+          <h2 class="resultTitle">生成结果</h2>
+          <div class="resultActions">
+            <button id="copyBtn" type="button" class="secondary" disabled>复制</button>
+          </div>
+        </div>
+        <div id="status" class="status" aria-live="polite"></div>
+        <pre id="result" class="result" tabindex="0"></pre>
+      </section>
+
+      <footer class="footer">
+        <a href="https://github.com/ryohgicc/-" target="_blank" rel="noreferrer">GitHub</a>
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
